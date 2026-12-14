@@ -1,4 +1,4 @@
-CREATE TYPE reparationOk AS ENUM ('réussie', 'échouée');
+CREATE TYPE reparation_ok AS ENUM ('réussie', 'échouée');
 CREATE TYPE lieu_depot AS ENUM ('domicile', 'boutique');
 CREATE TYPE status AS ENUM ('arrivé', 'en réparation', 'en rayon', 'vendu', 'recyclé');
 CREATE TYPE etat AS ENUM ('bon état', 'à réparer', 'hors service');
@@ -65,4 +65,25 @@ CREATE TABLE inscriptionPA (
     PRIMARY KEY (personne_id, atelier_id, atelier_date)
     estPresent BOOLEAN DEFAULT TRUE,
     dateInscription DATE NOT NULL
+);
+CREATE TABLE objet (
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    statut status NOT NULL,
+    etatArrivee etat NOT NULL,
+    poids NUMERIC(15,3) NOT NULL,
+    dateMiseEnRayon DATE NOT NULL,
+    prixEtiquette NUMERIC(10,2) NOT NULL,
+    prixPaye NUMERIC(10,2) NOT NULL,
+    FOREIGN KEY (depot_id) REFERENCES depot(id),
+    FOREIGN KEY (vente_id) REFERENCES vente(id),
+    FOREIGN KEY (categorie_id) REFERENCES categorie(id)
+);
+CREATE TABLE reparation (
+    id SERIAL PRIMARY KEY,
+    duree NUMERIC(4,2) NOT NULL,
+    dateReparation DATE NOT NULL,
+    reparationOk reparation_ok,
+    FOREIGN KEY (objet_id) REFERENCES objet(id),
+    FOREIGN KEY (benevole_id) REFERENCES benevole(id)
 );
