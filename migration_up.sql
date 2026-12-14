@@ -57,3 +57,12 @@ CREATE TABLE benevoleCompetence (
     FOREIGN KEY (benevole_id) REFERENCES benevole(id),
     PRIMARY KEY (competence_id, benevole_id)
 );
+
+CREATE TABLE inscriptionPA (
+    FOREIGN KEY (personne_id) REFERENCES personne(id),
+    FOREIGN KEY (atelier_id) REFERENCES atelier(id),
+     FOREIGN KEY (atelier_date) REFERENCES atelier(dateAtelier),
+    PRIMARY KEY (personne_id, atelier_id, atelier_date)
+    estPresent BOOLEAN DEFAULT TRUE,
+    dateInscription DATE NOT NULL
+);
