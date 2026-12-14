@@ -18,8 +18,6 @@ Competence ( <u>idCompetence</u>, nom ) R1
 
 Categorie ( <u>idCategorie</u>, nom ) R1
 
-InscriptionPA ( <u>#idPersonne, #idAtelier, #dateAtelier</u>, estPresent, dateInscription ) R3
+InscriptionPA ( <u>#idPersonne, #idAtelier</u>, estPresent, dateInscription ) R3
 
 BenevoleCompetence ( <u>#idCompetence, #idBenevole</u> ) R3
-
-
