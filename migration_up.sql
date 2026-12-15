@@ -1,6 +1,6 @@
 CREATE TYPE reparation_ok AS ENUM ('réussie', 'échouée');
 CREATE TYPE lieu_depot AS ENUM ('domicile', 'boutique');
-CREATE TYPE status AS ENUM ('arrivé', 'en réparation', 'en rayon', 'vendu', 'recyclé');
+CREATE TYPE statut AS ENUM ('arrivé', 'en réparation', 'en rayon', 'vendu', 'recyclé');
 CREATE TYPE etat AS ENUM ('bon état', 'à réparer', 'hors service');
 CREATE TYPE paiement AS ENUM ('espèces', 'cartes', 'chèques');
 
@@ -69,7 +69,7 @@ CREATE TABLE inscriptionPA (
 CREATE TABLE objet (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
-    statut status NOT NULL,
+    statut statut NOT NULL,
     etatArrivee etat NOT NULL,
     poids NUMERIC(15,3) NOT NULL,
     dateMiseEnRayon DATE NOT NULL,
