@@ -40,7 +40,7 @@ CREATE TABLE depot (
     id SERIAL PRIMARY KEY,
     dateDepot DATE NOT NULL,
     lieuDepot lieu_depot NOT NULL,
-    FOREIGN KEY (personne_id) REFERENCES personne(id)
+    personne_id INTEGER REFERENCES personne(id)
 );
 
 CREATE TABLE atelier (
@@ -49,23 +49,23 @@ CREATE TABLE atelier (
     intitule VARCHAR(100) NOT NULL,
     duree NUMERIC(4,2),
     nbPlaces INTEGER, 
-    FOREIGN KEY (benevole_id) REFERENCES benevole(id)
+    benevole_id INTEGER REFERENCES benevole(id)
 );
 
 CREATE TABLE benevoleCompetence (
-    FOREIGN KEY (competence_id) REFERENCES competence(id),
-    FOREIGN KEY (benevole_id) REFERENCES benevole(id),
+    competence_id INTEGER REFERENCES competence(id),
+    benevole_id INTEGER REFERENCES benevole(id),
     PRIMARY KEY (competence_id, benevole_id)
 );
 
 CREATE TABLE inscriptionPA (
-    FOREIGN KEY (personne_id) REFERENCES personne(id),
-    FOREIGN KEY (atelier_id) REFERENCES atelier(id),
-     FOREIGN KEY (atelier_date) REFERENCES atelier(dateAtelier),
-    PRIMARY KEY (personne_id, atelier_id, atelier_date)
+    personne_id INTEGER REFERENCES personne(id),
+    atelier_id INTEGER REFERENCES atelier(id),
+    PRIMARY KEY (personne_id, atelier_id),
     estPresent BOOLEAN DEFAULT TRUE,
     dateInscription DATE NOT NULL
 );
+
 CREATE TABLE objet (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
@@ -75,15 +75,15 @@ CREATE TABLE objet (
     dateMiseEnRayon DATE NOT NULL,
     prixEtiquette NUMERIC(10,2) NOT NULL,
     prixPaye NUMERIC(10,2) NOT NULL,
-    FOREIGN KEY (depot_id) REFERENCES depot(id),
-    FOREIGN KEY (vente_id) REFERENCES vente(id),
-    FOREIGN KEY (categorie_id) REFERENCES categorie(id)
+    depot_id INTEGER REFERENCES depot(id),
+    vente_id INTEGER REFERENCES vente(id),
+    categorie_id INTEGER REFERENCES categorie(id)
 );
 CREATE TABLE reparation (
     id SERIAL PRIMARY KEY,
     duree NUMERIC(4,2) NOT NULL,
     dateReparation DATE NOT NULL,
     reparationOk reparation_ok,
-    FOREIGN KEY (objet_id) REFERENCES objet(id),
-    FOREIGN KEY (benevole_id) REFERENCES benevole(id)
+    objet_id INTEGER REFERENCES objet(id),
+    benevole_id INTEGER REFERENCES benevole(id)
 );
