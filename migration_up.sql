@@ -72,9 +72,9 @@ CREATE TABLE objet (
     statut statut NOT NULL,
     etatArrivee etat NOT NULL,
     poids NUMERIC(15,3) NOT NULL,
-    dateMiseEnRayon DATE NOT NULL,
-    prixEtiquette NUMERIC(10,2) NOT NULL,
-    prixPaye NUMERIC(10,2) NOT NULL,
+    dateMiseEnRayon DATE,
+    prixEtiquette NUMERIC(10,2),
+    prixPaye NUMERIC(10,2),
     depot_id INTEGER REFERENCES depot(id),
     vente_id INTEGER REFERENCES vente(id),
     categorie_id INTEGER REFERENCES categorie(id)
