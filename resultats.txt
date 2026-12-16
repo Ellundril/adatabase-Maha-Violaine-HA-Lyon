@@ -1,0 +1,84 @@
+ nb_objets | poids_kg 
+-----------+----------
+         8 |   44.200
+(1 row)
+
+ id |           nom           | duree_en_rayon_en_jour 
+----+-------------------------+------------------------
+  1 | Grille-pain             |                    282
+  6 | Service à thé           |                    264
+  9 | Puzzle 1000 pièces      |                    246
+ 17 | Raquette de tennis      |                    190
+ 20 | Dictionnaire            |                    155
+ 22 | Veste en cuir           |                    111
+ 26 | Imprimante              |                     68
+ 28 | Peluche                 |                     72
+ 30 | Robe                    |                     53
+ 33 | Lot de bandes dessinées |                     39
+ 35 | Verres x8               |                     32
+(11 rows)
+
+      nom       | nb_objets 
+----------------+-----------
+ Mobilier       |         6
+ Électroménager |         4
+ Vaisselle      |         2
+ Vélos et sport |         2
+ Vêtements      |         2
+ Jouets         |         1
+ Livres         |         1
+ Informatique   |         1
+(8 rows)
+
+ total_benevolat_heure 
+-----------------------
+                 22.50
+(1 row)
+
+    nom    | prenom | taux_reussite 
+-----------+--------+---------------
+ Fontaine  | Théo   |          50.0
+ Lambert   | Sophie |          33.3
+ Garcia    | Marc   |         100.0
+ Bonnet    | Yanis  |          50.0
+ Chevalier | Nora   |         100.0
+ Roux      | Julie  |           0.0
+(6 rows)
+
+ taux_reussite 
+---------------
+          53.3
+(1 row)
+
+  nom   | prenom | nb_depot 
+--------+--------+----------
+ Martin | Léa    |        4
+(1 row)
+
+ poids_total 
+-------------
+     184.100
+(1 row)
+
+            intitule             | taux_presence 
+---------------------------------+---------------
+ Customiser ses meubles          |           0.0
+ Réparer son vélo                |          80.0
+ Initiation à la couture         |          75.0
+ Petites réparations électriques |          75.0
+(4 rows)
+
+  nom   | prenom |     nom     
+--------+--------+-------------
+ Garcia | Marc   | électricité
+ Roux   | Julie  | électricité
+ Muller | Claire | électricité
+(3 rows)
+
+ id |        nom         | datemiseenrayon 
+----+--------------------+-----------------
+  1 | Grille-pain        | 2026-03-10
+  6 | Service à thé      | 2026-03-28
+  9 | Puzzle 1000 pièces | 2026-04-15
+(3 rows)
+
